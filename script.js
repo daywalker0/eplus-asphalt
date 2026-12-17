@@ -134,3 +134,18 @@ document.querySelectorAll('.acc__item--quiz').forEach((item, quizIndex) => {
     openAnswerModal(answer, isCorrect, item.querySelector('summary'));
   });
 });
+
+const burger = document.querySelector('.site-nav__burger');
+const mobileMenu = document.getElementById('mobile-menu');
+if (burger && mobileMenu) {
+  const setMenu = open => {
+    mobileMenu.hidden = !open;
+    burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+  };
+  burger.addEventListener('click', () => setMenu(mobileMenu.hidden));
+  mobileMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenu(false)));
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 1023) setMenu(false);
+  });
+}
