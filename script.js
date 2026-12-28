@@ -76,6 +76,7 @@ const modalTitle = modal.querySelector('.answer-modal__title');
 const modalText = modal.querySelector('.answer-modal__text');
 const modalClose = modal.querySelector('.answer-modal__close');
 let lastFocus = null;
+let onModalClose = null;
 
 const openAnswerModal = (answer, isCorrect, trigger) => {
   lastFocus = trigger;
@@ -89,8 +90,11 @@ const openAnswerModal = (answer, isCorrect, trigger) => {
 };
 
 const closeAnswerModal = () => {
+  if (modal.hidden) return;
   modal.hidden = true;
   document.body.classList.remove('modal-open');
+  if (onModalClose) onModalClose();
+  onModalClose = null;
   if (lastFocus) lastFocus.focus();
 };
 
@@ -104,6 +108,7 @@ document.querySelectorAll('.acc__item--quiz').forEach((item, quizIndex) => {
   const submit = item.querySelector('.quiz__submit');
   const answer = quizAnswers[quizIndex];
   let checked = false;
+  submit.disabled = true;
 
   if (!answer) return;
 
@@ -116,6 +121,7 @@ document.querySelectorAll('.acc__item--quiz').forEach((item, quizIndex) => {
       });
       option.classList.add('is-selected');
       option.setAttribute('aria-pressed', 'true');
+      submit.disabled = false;
     });
   });
 
@@ -128,6 +134,15 @@ document.querySelectorAll('.acc__item--quiz').forEach((item, quizIndex) => {
       o.disabled = true;
     });
     submit.disabled = true;
+    onModalClose = () => {
+      checked = false;
+      options.forEach(o => {
+        o.disabled = false;
+        o.classList.remove('is-selected');
+        o.setAttribute('aria-pressed', 'false');
+      });
+      submit.disabled = true;
+    };
     openAnswerModal(answer, isCorrect, item.querySelector('summary'));
   });
 });
