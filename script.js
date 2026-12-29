@@ -95,7 +95,7 @@ const closeAnswerModal = () => {
   document.body.classList.remove('modal-open');
   if (onModalClose) onModalClose();
   onModalClose = null;
-  if (lastFocus) lastFocus.focus();
+  if (lastFocus) lastFocus.focus({ preventScroll: true });
 };
 
 modal.querySelectorAll('[data-answer-close]').forEach(el => el.addEventListener('click', closeAnswerModal));
