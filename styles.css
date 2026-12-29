@@ -54,7 +54,7 @@ button{font:inherit;color:inherit}
 
 .chapter{width:105.35rem;max-width:calc(100% - 4rem);margin:12.7rem auto 0}
 .chapter + .chapter{margin-top:9.55rem}
-.chapter__title{margin:0 0 6.2rem;font-size:2.45rem;line-height:1.15;font-weight:500;text-transform:uppercase;color:var(--graphite)}
+.chapter__title{margin:0 0 6.2rem;font-size:3.2rem;line-height:1.15;font-weight:500;text-transform:uppercase;color:var(--graphite)}
 .chapter__lead{margin:0 0 5.4rem;font-size:2.45rem;line-height:3.92rem;font-weight:400;color:var(--graphite)}
 .chapter__img{width:100%;border-radius:1.6rem}
 
@@ -157,7 +157,7 @@ body.modal-open{overflow:hidden}
   .hero__img{width:calc(100% - 32px);max-width:none;border-radius:12px}
   .chapter{width:calc(100% - 32px);max-width:680px;margin:48px auto 0}
   .chapter + .chapter{margin-top:56px}
-  .chapter__title{margin:0 0 18px;font-size:18px;line-height:1.3}
+  .chapter__title{margin:0 0 18px;font-size:21px;line-height:1.3}
   .chapter__lead{margin:0 0 24px;font-size:16px;line-height:1.55}
   .d-br{display:none}
   .chapter__img{border-radius:12px}
